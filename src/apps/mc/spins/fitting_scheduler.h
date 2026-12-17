@@ -38,6 +38,21 @@ namespace alps {
 namespace scheduler {
 //<<<<<<< fitting_scheduler.h
 
+/**
+ * Run one "rm" command of FittingScheduler::delete_files() for the files of
+ * the given step. If it fails for a step that has run (step >= 0), warn once
+ * per run, through warned; before the first step there are no files to remove.
+ */
+inline void remove_step_files(const char* cmd, int step, bool& warned)
+{
+  if (std::system(cmd) != 0 && step >= 0 && !warned) {
+    std::cerr << "FittingScheduler::delete_files: '" << cmd << "' failed, so "
+              << "files of step " << step << " were not removed. Further "
+              << "failures to delete step files are not reported.\n";
+    warned = true;
+  }
+}
+
 template <class PARENT>
 class FittingScheduler : public PARENT
 {
@@ -213,6 +228,7 @@ protected:
   bool make_percent_plots, show_percent_plots;
 
   bool delete_runfiles, delete_outfiles, delete_infiles, delete_some_files;
+  bool warned_delete_failure = false;
   std::string fit_observable;
   std::string namebase;
 
