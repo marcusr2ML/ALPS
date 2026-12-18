@@ -375,20 +375,20 @@ protected:
     if (delete_infiles) {
       snprintf(cmd, sizeof(cmd), "rm %s.step%i.in.xml %s.step%i.task*.in.xml",
                namebase.c_str(),step_count, namebase.c_str(), step_count);
-      system(cmd);
+      remove_step_files(cmd, step_count, warned_delete_failure);
     }
 
     if (delete_runfiles) {
       // delete the runfiles of the previous step, as the ones of the current
       snprintf(cmd, sizeof(cmd), "rm %s.step%i.task*.out.run*", namebase.c_str(),step_count-1);
-      system(cmd);
+      remove_step_files(cmd, step_count - 1, warned_delete_failure);
     }
 
     if (delete_outfiles) {
       // again, delete the files of the previous step
       snprintf(cmd, sizeof(cmd), "rm %s.step%i.out.xml %s.step%i.task*.out.xml",
                namebase.c_str(),step_count-1, namebase.c_str(), step_count-1);
-      system(cmd);
+      remove_step_files(cmd, step_count - 1, warned_delete_failure);
     }
   }
 };
