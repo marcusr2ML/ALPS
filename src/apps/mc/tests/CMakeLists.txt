@@ -7,6 +7,11 @@ target_compile_definitions(spinmc_runs PRIVATE SPINMC_EXECUTABLE="$<TARGET_FILE:
 add_dependencies(spinmc_runs spinmc)
 alps_add_gtest(spinmc_runs COMPONENT mc LABELS cli compatibility TIMEOUT 120)
 
+add_executable(fitting_scheduler_delete_files fitting_scheduler_delete_files.cpp)
+target_include_directories(fitting_scheduler_delete_files PRIVATE ../spins)
+target_link_libraries(fitting_scheduler_delete_files PRIVATE spinmc_impl)
+alps_add_gtest(fitting_scheduler_delete_files COMPONENT mc LABELS compatibility)
+
 if(TARGET parameter2xml)
   add_executable(simplemc_runs simplemc_runs.cpp)
   target_compile_definitions(simplemc_runs PRIVATE
